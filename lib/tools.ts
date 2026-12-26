@@ -11,7 +11,7 @@ export const tools: ToolMeta[] = [
   {
     slug: "tax-saving-check",
     name: "Tax Saving Check",
-    shortDesc: "Answer a few questions and get a ranked plan to pay less tax.",
+    shortDesc: "Salary, business, capital gains, HUF: a ranked plan to pay less tax.",
     category: "Salary & Tax",
   },
   {

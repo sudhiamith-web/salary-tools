@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Badge from "@/components/Badge";
 import InsightBanner from "@/components/InsightBanner";
 import { formatINR } from "@/lib/calculators/salary";
@@ -8,6 +9,9 @@ const KIND: Record<ActionKind, { label: string; variant: "success" | "outline" |
   invest: { label: "Invest: your money, locked in", variant: "outline" },
   spend: { label: "Needs real spending", variant: "warn" },
   family: { label: "Family arrangement", variant: "warn" },
+  portfolio: { label: "Investment sale", variant: "outline" },
+  reinvest: { label: "Reinvestment, locked in", variant: "warn" },
+  business: { label: "Business accounting", variant: "outline" },
 };
 
 const regimeName = (r: "new" | "old") => (r === "new" ? "New regime" : "Old regime");
@@ -15,13 +19,19 @@ const regimeName = (r: "new" | "old") => (r === "new" ? "New regime" : "Old regi
 export default function PlanResult({
   plan,
   currentRegime,
+  hasBusiness,
+  hasGains,
+  harvestable,
   onToggle,
 }: {
   plan: Plan;
   currentRegime: "new" | "old";
+  hasBusiness: boolean;
+  hasGains: boolean;
+  harvestable: number; // long-term equity gain that could be booked tax-free
   onToggle: (id: string, on: boolean) => void;
 }) {
-  const invest = plan.steps.filter((s) => s.action.kind === "invest").reduce((t, s) => t + s.amount, 0);
+  const invest = plan.steps.filter((s) => s.action.kind === "invest" || s.action.kind === "reinvest").reduce((t, s) => t + s.amount, 0);
   const spend = plan.steps.filter((s) => s.action.kind === "spend").reduce((t, s) => t + s.amount, 0);
   const switching = plan.regime !== currentRegime;
   const top = plan.extras[0];
@@ -63,7 +73,7 @@ export default function PlanResult({
             {invest > 0 && ` lock in ${formatINR(invest)} of investments`}
             {invest > 0 && spend > 0 && " and"}
             {spend > 0 && ` spend ${formatINR(spend)}`}
-            {" "}a year. Untick anything you won&apos;t do.
+            . Untick anything you won&apos;t do.
           </p>
         )}
       </div>
@@ -94,6 +104,32 @@ export default function PlanResult({
             ))}
           </div>
         </section>
+      )}
+
+      {hasBusiness && (switching || plan.regime === "old") && (
+        <div className="callout-warn">
+          <strong>Check before choosing a regime:</strong> with business or professional income, the
+          old regime needs a separate form by the return due date, and you can switch back only once.
+        </div>
+      )}
+
+      {harvestable > 0 && (
+        <div className="callout-info text-sm">
+          <strong>For later years:</strong> you can book {formatINR(harvestable)} of long-term equity
+          gain tax-free before 31 March 2027 and buy back. That raises your cost, saving up to{" "}
+          {formatINR(harvestable * 0.13)} of tax in a future year. It is not in the total above.
+        </div>
+      )}
+
+      {(hasBusiness || hasGains) && (
+        <div className="callout-info text-sm">
+          <strong>Advance tax:</strong> gains and business income can attract interest if tax is not
+          paid during the year. The next date is 15 March 2027.{" "}
+          <Link href="/tools/advance-tax-calculator" className="text-accent underline">
+            Check your instalments
+          </Link>
+          .
+        </div>
       )}
 
       {plan.noEffect.length > 0 && (
@@ -141,7 +177,8 @@ function ActionCard({
         <span className="flex-1">
           <span className="block font-medium text-ink">{action.title}</span>
           <span className="block text-xs text-charcoal/60 mb-2">
-            {action.id.startsWith("gift") ? "Yearly interest moved" : "Amount"}: {formatINR(amount)} a year
+            {action.id.startsWith("gift") ? "Yearly interest moved" : "Amount"}: {formatINR(amount)}
+            {["salary", "invest", "spend"].includes(action.kind) && " a year"}
           </span>
           <Badge variant={KIND[action.kind].variant}>{KIND[action.kind].label}</Badge>
         </span>

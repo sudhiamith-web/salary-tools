@@ -51,13 +51,15 @@ notifications, or multiple corroborating current tax-advisory sources).
 CTC → take-home breakdown using the new regime by default. See
 Foundational Engines above.
 
-### Tax Saving Check (`taxSaving.ts`)
-Guided, four-step check. Compares both regimes, then re-computes tax with
-each ticked step applied, so savings are counted together. Covers salary
-restructuring, old-regime investments and insurance, rent to parents and
-gifts to parents or adult children (net of the relative's extra tax).
-Resident salaried, income up to ₹50L. Verified Dec 2026; see the file
-header for assumptions. Re-check after each Union Budget.
+### Tax Saving Check (`taxSaving.ts`, `incomeTax.ts`)
+Guided, six-step check for residents at any income level. `incomeTax.ts`
+computes slab tax, dividends, special-rate capital gains, rebate, surcharge
+with marginal relief and cess for individuals and HUFs. `taxSaving.ts` covers
+salary restructuring, deductions and donations, presumptive business income,
+loss harvesting, sections 82/85/86 reinvestment, rent and gifts to family and
+HUF property income. Steps are re-computed together so savings are not counted
+twice. Not covered: non-residents, crypto, lottery, agricultural income,
+business losses. Verified Dec 2026; re-check after each Union Budget.
 
 ### HRA Exemption Calculator (`hra.ts`)
 Section 10(13A): exempt amount = LEAST of (actual HRA received, rent

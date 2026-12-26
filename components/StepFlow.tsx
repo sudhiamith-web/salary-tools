@@ -28,13 +28,17 @@ export default function StepFlow({
               className="w-full text-left"
             >
               <span className={`block h-1.5 rounded-full mb-2 ${i <= current ? "bg-accent" : "bg-slate-200"}`} />
-              <span className={`block text-xs ${i === current ? "text-accent font-medium" : "text-charcoal/50"}`}>
+              <span className={`hidden sm:block text-xs ${i === current ? "text-accent font-medium" : "text-charcoal/50"}`}>
                 {label}
               </span>
             </button>
           </li>
         ))}
       </ol>
+
+      <p className="sm:hidden text-sm font-medium text-accent mb-4">
+        Step {current + 1} of {steps.length}: {steps[current]}
+      </p>
 
       <div className="space-y-6">{children}</div>
 
