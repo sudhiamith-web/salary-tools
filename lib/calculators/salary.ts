@@ -41,10 +41,12 @@ export function computeNewRegimeTax(grossAnnualIncome: number): {
 } {
   const taxableIncome = Math.max(0, grossAnnualIncome - STANDARD_DEDUCTION_SALARIED);
   const slabTax = computeSlabTax(taxableIncome);
+  // Above the rebate limit, marginal relief applies: tax before cess can't
+  // exceed the income above the limit. It is reported as part of `rebate`.
   const rebate =
     taxableIncome <= SECTION_87A_INCOME_LIMIT
       ? Math.min(slabTax, SECTION_87A_REBATE_CAP)
-      : 0;
+      : Math.max(0, slabTax - (taxableIncome - SECTION_87A_INCOME_LIMIT));
   const taxAfterRebate = Math.max(0, slabTax - rebate);
   const cess = taxAfterRebate * CESS_RATE;
   const totalTax = taxAfterRebate + cess;

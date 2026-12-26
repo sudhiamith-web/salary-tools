@@ -161,8 +161,9 @@ export default function HRAExemptionCalculatorPage() {
               </button>
             </div>
             <p className="text-xs text-charcoal/50 mt-2">
-              Metro = Delhi, Mumbai, Kolkata, Chennai (50% of basic limit).
-              All other cities count as non-metro (40% of basic limit).
+              Metro = Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad,
+              Pune, Ahmedabad (50% of basic limit). All other cities count as
+              non-metro (40% of basic limit).
             </p>
           </div>
         </div>
@@ -206,7 +207,8 @@ export default function HRAExemptionCalculatorPage() {
                   </FormulaBox>
                   <p>
                     The third condition is why city matters: employees in
-                    Delhi, Mumbai, Kolkata, or Chennai get a 50%-of-basic
+                    Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad,
+                    Pune, or Ahmedabad get a 50%-of-basic
                     ceiling, while everyone else is capped at 40%. Whatever
                     HRA isn&apos;t exempt under these rules still gets
                     taxed as regular salary income.
@@ -241,9 +243,9 @@ export default function HRAExemptionCalculatorPage() {
                 "No. The exemption is tied to actual rent paid — if you live rent-free (e.g. with family, in your own home) you can't claim HRA exemption even if your salary includes an HRA component.",
             },
             {
-              question: "What if my city isn't Delhi, Mumbai, Kolkata, or Chennai?",
+              question: "Which cities get the 50% limit?",
               answer:
-                "You're treated as non-metro, which caps the third condition at 40% of basic instead of 50%. This applies even to large cities like Bangalore, Pune, or Hyderabad — the metro classification for this specific rule is limited to those four cities.",
+                "From Tax Year 2026-27, eight cities do: Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. Every other city is capped at 40% of basic. For FY 2025-26 and earlier, only the first four got 50%.",
             },
             {
               question: "Do I need rent receipts to claim this?",

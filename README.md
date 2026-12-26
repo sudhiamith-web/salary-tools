@@ -213,7 +213,7 @@ periodically since rules are still rolling out.
 ## Known simplifications
 
 - Neither tax engine (old or new regime) implements surcharge (income >
-  ₹50L) or marginal relief near the rebate thresholds.
+  ₹50L). New-regime marginal relief is applied; the old regime has none.
 - Old regime engine only models general slabs (individuals under 60).
   Senior/super-senior citizen slabs are separate and not yet modeled.
 - Professional tax default is a flat approximation, not state-specific.
