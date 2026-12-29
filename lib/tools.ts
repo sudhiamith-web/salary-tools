@@ -9,6 +9,12 @@ export interface ToolMeta {
 // internally (roadmap), never shown to visitors as placeholders.
 export const tools: ToolMeta[] = [
   {
+    slug: "tax-saving-check",
+    name: "Tax Saving Check",
+    shortDesc: "Salary, business, capital gains, HUF: a ranked plan to pay less tax.",
+    category: "Salary & Tax",
+  },
+  {
     slug: "in-hand-salary-calculator",
     name: "In-Hand Salary Calculator",
     shortDesc: "Turn your CTC into a real monthly payslip breakup.",

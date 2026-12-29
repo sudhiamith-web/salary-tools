@@ -22,8 +22,8 @@ notifications, or multiple corroborating current tax-advisory sources).
   cess.
 - `computeInHandSalary()` models a CTC breakup: Basic (% of CTC) →
   Employer/Employee PF → gross income → new-regime tax → net take-home.
-- **Known simplification:** does not model surcharge (income > ₹50L) or
-  marginal relief near the ₹12L rebate cliff.
+- Applies marginal relief just above the ₹12L rebate limit.
+- **Known simplification:** does not model surcharge (income > ₹50L).
 
 ### `oldRegime.ts` — Old tax regime
 - Old-regime slabs (0-2.5L nil, 2.5-5L 5%, 5-10L 20%, above 10L 30%),
@@ -51,11 +51,21 @@ notifications, or multiple corroborating current tax-advisory sources).
 CTC → take-home breakdown using the new regime by default. See
 Foundational Engines above.
 
+### Tax Saving Check (`taxSaving.ts`, `incomeTax.ts`)
+Guided, six-step check for residents at any income level. `incomeTax.ts`
+computes slab tax, dividends, special-rate capital gains, rebate, surcharge
+with marginal relief and cess for individuals and HUFs. `taxSaving.ts` covers
+salary restructuring, deductions and donations, presumptive business income,
+loss harvesting, sections 82/85/86 reinvestment, rent and gifts to family and
+HUF property income. Steps are re-computed together so savings are not counted
+twice. Not covered: non-residents, crypto, lottery, agricultural income,
+business losses. Verified Dec 2026; re-check after each Union Budget.
+
 ### HRA Exemption Calculator (`hra.ts`)
 Section 10(13A): exempt amount = LEAST of (actual HRA received, rent
 paid − 10% of basic, 50%/40% of basic for metro/non-metro). Metro =
-Delhi, Mumbai, Kolkata, Chennai only (a fixed, non-obvious list — even
-large cities like Bangalore count as non-metro for this specific rule).
+Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad
+(from Tax Year 2026-27, Income-tax Rules, 2026).
 **Old regime only** — the new regime doesn't offer this exemption at
 all.
 

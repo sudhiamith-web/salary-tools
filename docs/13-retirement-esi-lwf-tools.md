@@ -60,7 +60,7 @@ Turns pre-tax amounts into post-tax amounts. It holds no slab figures of its own
 | 97–101 | `incrementalTax()`: extra tax from adding a lump sum on top of the final year's salary. |
 | 103–end | `marginalRate()`: tax on the next ₹10,000, used to tax PF interest each year. |
 
-**Note:** `salary.ts`'s own `computeNewRegimeTax()` has no marginal relief or surcharge. That's fine for the salary tools, but it under-states tax just above ₹12L and on very high incomes. Consider moving the logic here into `salary.ts` so every tool uses it.
+**Note:** `salary.ts`'s `computeNewRegimeTax()` applies marginal relief but not surcharge, so it under-states tax on very high incomes.
 
 ## 2. `lib/calculators/esi.ts`
 

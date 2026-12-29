@@ -7,11 +7,10 @@
 //   2. Rent paid minus 10% of basic salary
 //   3. 50% of basic salary (metro cities) or 40% of basic salary (non-metro)
 //
-// Metro cities for this purpose: Delhi, Mumbai, Kolkata, Chennai.
-// All other cities/towns are treated as non-metro (40% limit).
-// This metro/non-metro split and the 50%/40%/10% figures are fixed
-// structural rules under Section 10(13A), not annual Budget figures —
-// unlike income tax slabs, they don't need re-verification each FY.
+// 50% cities from Tax Year 2026-27 (Income-tax Rules, 2026): Delhi, Mumbai,
+// Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad.
+// All other cities/towns get the 40% limit.
+// The city list changed in 2026, so re-check it when the Rules are amended.
 
 export interface HRAInput {
   basicAnnual: number;
