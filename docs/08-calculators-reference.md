@@ -270,3 +270,9 @@ cap anywhere in `lib/calculators/`:
    (as done for the 80C limit and the ITR-2/ITR-3 distinction) — being
    right where competitors are wrong is a genuine trust/differentiation
    asset for this site
+
+## Offer Letter Comparator (`offer-letter-comparator`)
+
+Engine: `lib/calculators/offerCompare.ts`, using `incomeTax.ts` for tax. UI:
+`components/offer-comparator/`. Professional Tax by city and the ₹25,000 PF
+ceiling verified 30 Dec 2026. Shared links carry the inputs in the query string.
