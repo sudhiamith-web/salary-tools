@@ -21,6 +21,12 @@ export const tools: ToolMeta[] = [
     category: "Salary & Tax",
   },
   {
+    slug: "offer-letter-comparator",
+    name: "Offer Letter Comparator",
+    shortDesc: "Two job offers side by side: real in-hand pay and 3-year cash.",
+    category: "Salary & Tax",
+  },
+  {
     slug: "hra-exemption-calculator",
     name: "HRA Exemption Calculator",
     shortDesc: "How much of your HRA is actually tax-free.",
