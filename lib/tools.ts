@@ -159,6 +159,12 @@ export const tools: ToolMeta[] = [
     category: "Investor Tax & Money",
   },
   {
+    slug: "loan-vs-upfront-calculator",
+    name: "Loan vs Upfront Payment Calculator",
+    shortDesc: "Home or car: pay more now, or borrow and stay invested?",
+    category: "Investor Tax & Money",
+  },
+  {
     slug: "labour-code-salary-structure-checker",
     name: "Labour Code Salary Structure Checker",
     shortDesc: "Test a CTC against the 50% wage rule; PF and gratuity impact.",

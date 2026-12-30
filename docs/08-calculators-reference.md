@@ -246,6 +246,16 @@ experienced with foreign equity compensation. Do not attempt to add FTC
 computation without significant additional domain research; getting it
 wrong here has real financial consequences for users.
 
+## Loan vs Upfront Payment (`loan-vs-upfront-calculator`)
+
+Engine: `lib/calculators/loanVsUpfront.ts` (standalone, imports nothing from
+other calculators). Home and car tabs. Compares paying as much as possible
+upfront with paying the minimum down payment, using the same savings and monthly
+budget; the larger after-tax investment value at loan end wins. Verified 30 Dec
+2026: home loan interest cap ₹2,00,000 and principal within ₹1,50,000 (old
+regime, self-occupied), equity LTCG 12.5% above ₹1,25,000. Prepaying a running
+loan is planned for a later version.
+
 ## The verification standard for any new statutory figure
 
 Before adding or changing any tax rate, exemption limit, or deduction
