@@ -27,6 +27,12 @@ export const tools: ToolMeta[] = [
     category: "Salary & Tax",
   },
   {
+    slug: "labour-codes-simulator",
+    name: "Labour Codes Transition Simulator",
+    shortDesc: "What the 50% wage rule does to your take-home, PF and gratuity.",
+    category: "Salary & Tax",
+  },
+  {
     slug: "hra-exemption-calculator",
     name: "HRA Exemption Calculator",
     shortDesc: "How much of your HRA is actually tax-free.",

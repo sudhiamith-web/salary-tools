@@ -276,3 +276,9 @@ cap anywhere in `lib/calculators/`:
 Engine: `lib/calculators/offerCompare.ts`, using `incomeTax.ts` for tax. UI:
 `components/offer-comparator/`. Professional Tax by city and the ₹25,000 PF
 ceiling verified 30 Dec 2026. Shared links carry the inputs in the query string.
+
+## Labour Codes Transition Simulator (`labour-codes-simulator`)
+
+Engine: `lib/calculators/labourSim.ts`. Employee view of the 50% wage rule; net
+gain = extra PF + payable extra gratuity + change in take-home (no PF interest).
+Component-level testing stays in the Labour Code Salary Structure Checker.
