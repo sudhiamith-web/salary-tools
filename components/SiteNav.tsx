@@ -1,64 +1,62 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { tools } from "@/lib/tools";
+import { usePathname } from "next/navigation";
+import { CATEGORIES, tools } from "@/lib/tools";
+import ToolSearchBox from "@/components/ToolSearchBox";
 
-// Renders one top-level dropdown per category, matching the reference
-// structure (each product line gets its own nav item). Today there's
-// only one category ("Salary & Tax"), so this shows as a single
-// dropdown — but adding "Investments" or "Loans" later just adds
-// another category to lib/tools.ts, no nav rework needed.
-
+// One "Calculators" menu with search and every category. With many tools, a
+// dropdown per category no longer fits the header, above all on phones.
 export default function SiteNav() {
-  const [openCategory, setOpenCategory] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        setOpenCategory(null);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  const categories = Array.from(new Set(tools.map((t) => t.category)));
+    if (!open) return;
+    const outside = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("mousedown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
 
   return (
-    <div className="flex items-center gap-5" ref={ref}>
-      {categories.map((category) => (
-        <div key={category} className="relative">
-          <button
-            onClick={() => setOpenCategory(openCategory === category ? null : category)}
-            className="text-sm text-slate-300 hover:text-white flex items-center gap-1"
-          >
-            {category}
-            <span
-              className={`text-xs transition-transform ${openCategory === category ? "rotate-180" : ""}`}
-            >
-              ▾
-            </span>
-          </button>
-          {openCategory === category && (
-            <div className="absolute left-0 top-full mt-2 w-72 bg-white border border-slate-200 rounded-xl shadow-xl py-2 z-50">
-              {tools
-                .filter((t) => t.category === category)
-                .map((tool) => (
-                  <Link
-                    key={tool.slug}
-                    href={`/tools/${tool.slug}`}
-                    onClick={() => setOpenCategory(null)}
-                    className="block px-4 py-2 text-sm text-charcoal/80 hover:bg-accentTint hover:text-accent"
-                  >
-                    {tool.name}
-                  </Link>
-                ))}
+    <div ref={ref}>
+      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex items-center gap-1 text-sm text-slate-300 hover:text-white">
+        Calculators <span className={`text-xs transition-transform ${open ? "rotate-180" : ""}`}>▾</span>
+      </button>
+      {open && (
+        <div className="absolute left-0 right-0 top-full z-50 border-b border-slate-200 bg-white shadow-xl">
+          <div className="mx-auto max-h-[75vh] max-w-6xl overflow-y-auto px-6 py-5">
+            <div className="max-w-xl mb-5">
+              <ToolSearchBox onNavigate={() => setOpen(false)} />
             </div>
-          )}
+            <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+              {CATEGORIES.map((category) => (
+                <div key={category}>
+                  <p className="text-xs uppercase tracking-widest text-accent font-semibold mb-2">{category}</p>
+                  {tools.filter((t) => t.category === category).map((t) => (
+                    <Link key={t.slug} href={`/tools/${t.slug}`} onClick={() => setOpen(false)} className="block py-1 text-sm text-charcoal/80 hover:text-accent">
+                      {t.name}
+                    </Link>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-      ))}
+      )}
     </div>
   );
 }

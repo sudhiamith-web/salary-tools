@@ -246,6 +246,16 @@ experienced with foreign equity compensation. Do not attempt to add FTC
 computation without significant additional domain research; getting it
 wrong here has real financial consequences for users.
 
+## Loan vs Upfront Payment (`loan-vs-upfront-calculator`)
+
+Engine: `lib/calculators/loanVsUpfront.ts` (standalone, imports nothing from
+other calculators). Home and car tabs. Compares paying as much as possible
+upfront with paying the minimum down payment, using the same savings and monthly
+budget; the larger after-tax investment value at loan end wins. Verified 30 Dec
+2026: home loan interest cap ₹2,00,000 and principal within ₹1,50,000 (old
+regime, self-occupied), equity LTCG 12.5% above ₹1,25,000. Prepaying a running
+loan is planned for a later version.
+
 ## The verification standard for any new statutory figure
 
 Before adding or changing any tax rate, exemption limit, or deduction
@@ -260,3 +270,39 @@ cap anywhere in `lib/calculators/`:
    (as done for the 80C limit and the ITR-2/ITR-3 distinction) — being
    right where competitors are wrong is a genuine trust/differentiation
    asset for this site
+
+## Offer Letter Comparator (`offer-letter-comparator`)
+
+Engine: `lib/calculators/offerCompare.ts`, using `incomeTax.ts` for tax. UI:
+`components/offer-comparator/`. Professional Tax by city and the ₹25,000 PF
+ceiling verified 30 Dec 2026. Shared links carry the inputs in the query string.
+
+## Labour Codes Transition Simulator (`labour-codes-simulator`)
+
+Engine: `lib/calculators/labourSim.ts`. Employee view of the 50% wage rule; net
+gain = extra PF + payable extra gratuity + change in take-home (no PF interest).
+Component-level testing stays in the Labour Code Salary Structure Checker.
+
+## Notice Period Buyout Calculator (`notice-period-buyout-calculator`)
+Engine `lib/calculators/noticeBuyout.ts`. Recovery = days not served × (gross or
+Basic ÷ 30/26/22), less earned leave. Gross-up of a new employer's
+reimbursement is solved against the New Regime tax engine, or a chosen rate.
+Contract terms, not statute, decide basis and leave adjustment. Verified 30 Dec 2026.
+
+## ESOP & RSU Vesting Planner (`esop-rsu-vesting-planner`)
+Engine `lib/calculators/equityPlan.ts`. Four tranches: perquisite at
+exercise/vest, gain at sale (unlisted or foreign: over 24 months 12.5%, else
+slab). Surcharge on long-term gains capped at 15%. Start-up deferral is 60
+months from tax-year end (not modelled). Indian listed shares out of scope.
+Verified 30 Dec 2026.
+
+## City Salary Converter (`city-salary-converter`)
+Engine `lib/calculators/cityCompare.ts`. Solves for the pay that keeps monthly
+savings equal. City rent, commute and living costs are unsourced planning
+assumptions: review them periodically. PT top band. Verified 30 Dec 2026.
+
+## Home page, navigation and search
+`lib/tools.ts` holds the categories (`CATEGORIES`), tools and search keywords.
+The home page, header "Calculators" menu and `ToolSearchBox` all read from it:
+adding a tool there is enough. Edit `POPULAR` in `app/page.tsx` to change the
+featured six.

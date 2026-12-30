@@ -10,9 +10,10 @@
 // FROM THE EXERCISE DATE (not the grant date):
 //   Listed:   >12 months = LTCG 12.5% above ₹1.25L exemption; else STCG 20%
 //   Unlisted: >24 months = LTCG 12.5% no indexation; else STCG at slab rate
-// DPIIT-recognised eligible startups can defer the PAYMENT of perquisite
-// TDS up to 48 months (or earlier sale/resignation) under Section
-// 192(1C) — a deferral, not an exemption. Not modeled as a toggle here;
+// Eligible start-ups (80-IAC certified) can defer the PAYMENT of perquisite
+// tax up to 60 months from the end of the tax year of allotment (or earlier
+// sale/resignation), ss.392(3) and 289(3), Income-tax Act, 2025 — a deferral,
+// not an exemption. Not modeled as a toggle here;
 // noted as a known simplification.
 
 export interface ESOPExerciseInput {

@@ -39,11 +39,11 @@ export default function RootLayout({
       >
         <ConsentGate />
         <header className="bg-ink sticky top-0 z-40">
-          <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
+          <div className="mx-auto max-w-6xl px-6 py-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <Link href="/" className="font-display text-xl text-white">
               Salary-Tools<span className="text-accentLight">.</span>
             </Link>
-            <nav className="text-sm flex items-center gap-6">
+            <nav className="text-sm flex items-center gap-4 sm:gap-6">
               <SiteNav />
               <Link href="/blog" className="text-slate-300 hover:text-white">Blog</Link>
               <Link href="/news" className="text-slate-300 hover:text-white">News</Link>
