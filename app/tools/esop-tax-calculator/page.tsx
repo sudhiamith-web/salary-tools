@@ -85,7 +85,7 @@ export default function ESOPTaxCalculatorPage() {
       </p>
       <div className="callout-warn mb-10 max-w-xl">
         DPIIT-recognised eligible startups can defer the perquisite TDS
-        payment (not the tax itself) up to 48 months — not modeled here.
+        payment (not the tax itself) up to 60 months from the end of the tax year of allotment — not modeled here.
         Ask your employer whether this deferral applies to you.
       </div>
 
@@ -240,7 +240,7 @@ export default function ESOPTaxCalculatorPage() {
             {
               question: "What if I can't afford the perquisite tax at exercise?",
               answer:
-                "This is a genuinely common problem with illiquid startup shares. Some companies offer 'sell-to-cover' arrangements, and DPIIT-recognised eligible startups can let employees defer the TDS payment itself for up to 48 months or until sale/resignation. Ask your company's finance or HR team what options exist before your exercise date.",
+                "This is a genuinely common problem with illiquid startup shares. Some companies offer 'sell-to-cover' arrangements, and DPIIT-recognised eligible startups can let employees defer the tax payment itself until the earliest of 60 months from the end of the tax year of allotment, sale or leaving the company (shares allotted from 1 April 2026). Ask your company's finance or HR team what options exist before your exercise date.",
             },
             {
               question: "What holding period counts for long-term treatment?",

@@ -282,3 +282,27 @@ ceiling verified 30 Dec 2026. Shared links carry the inputs in the query string.
 Engine: `lib/calculators/labourSim.ts`. Employee view of the 50% wage rule; net
 gain = extra PF + payable extra gratuity + change in take-home (no PF interest).
 Component-level testing stays in the Labour Code Salary Structure Checker.
+
+## Notice Period Buyout Calculator (`notice-period-buyout-calculator`)
+Engine `lib/calculators/noticeBuyout.ts`. Recovery = days not served × (gross or
+Basic ÷ 30/26/22), less earned leave. Gross-up of a new employer's
+reimbursement is solved against the New Regime tax engine, or a chosen rate.
+Contract terms, not statute, decide basis and leave adjustment. Verified 30 Dec 2026.
+
+## ESOP & RSU Vesting Planner (`esop-rsu-vesting-planner`)
+Engine `lib/calculators/equityPlan.ts`. Four tranches: perquisite at
+exercise/vest, gain at sale (unlisted or foreign: over 24 months 12.5%, else
+slab). Surcharge on long-term gains capped at 15%. Start-up deferral is 60
+months from tax-year end (not modelled). Indian listed shares out of scope.
+Verified 30 Dec 2026.
+
+## City Salary Converter (`city-salary-converter`)
+Engine `lib/calculators/cityCompare.ts`. Solves for the pay that keeps monthly
+savings equal. City rent, commute and living costs are unsourced planning
+assumptions: review them periodically. PT top band. Verified 30 Dec 2026.
+
+## Home page, navigation and search
+`lib/tools.ts` holds the categories (`CATEGORIES`), tools and search keywords.
+The home page, header "Calculators" menu and `ToolSearchBox` all read from it:
+adding a tool there is enough. Edit `POPULAR` in `app/page.tsx` to change the
+featured six.

@@ -92,22 +92,22 @@ Add an entry to `lib/tools.ts`:
 ```
 
 **This is the ONLY step that makes the tool publicly visible** — it
-immediately appears in the nav dropdown, the homepage grid, the
+immediately appears in the header Calculators menu, the homepage, search, the
 sitemap, and every other live tool's "related tools" section. Do this
 step LAST, only once the tool is fully built, checked, and ready for
 real visitors — never register a half-finished tool.
 
-## Step 8: If this is a new category (not "Salary & Tax")
+## Step 8: If this is a new category
 
-The navigation automatically renders one dropdown per distinct category
-found in `lib/tools.ts` — no other code changes are needed to introduce
-a new category (e.g., "Investments", "Loans"). Just use the new category
-string consistently across every tool that belongs to it.
+Add it to `CATEGORIES` in `lib/tools.ts` and give it a one-line blurb in
+`app/page.tsx` (TypeScript will insist). The header menu, home page and search
+pick it up from there. Add `keywords` to a tool for words people might type
+that are not in its name or description.
 
 ## Step 9: Deploy and verify
 
 Follow `03-deployment.md`. After the deploy, manually check:
-- The tool appears in the nav dropdown and homepage grid
+- The tool appears in the Calculators menu, homepage and search
 - Sliders and the result card respond correctly to input changes
 - The insight banner (if present) shows a sensible, correctly computed
   message across a few different input combinations — including edge
