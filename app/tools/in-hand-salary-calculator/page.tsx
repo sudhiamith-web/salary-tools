@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ArticleWithTOC, { FormulaBox } from "@/components/ArticleWithTOC";
 import FAQAccordion from "@/components/FAQAccordion";
 import RelatedTools from "@/components/RelatedTools";
@@ -19,6 +20,11 @@ export default function InHandSalaryCalculatorPage() {
       </p>
 
       <InHandCalculator />
+
+      <p className="text-sm text-charcoal/70 mb-20">
+        Looking for a common figure? See the{" "}
+        <Link href="/salary-breakup" className="text-accent underline">CTC to in-hand breakups from 5 LPA to 1 Crore</Link>.
+      </p>
 
       <div className="mb-20">
         <ArticleWithTOC

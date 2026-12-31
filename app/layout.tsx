@@ -59,7 +59,8 @@ export default function RootLayout({
               are estimates for planning purposes — always verify against
               your official payslip or a tax professional.
             </p>
-            <div className="flex gap-4 text-xs flex-shrink-0">
+            <div className="flex flex-wrap gap-4 text-xs flex-shrink-0">
+              <Link href="/salary-breakup" className="text-accent underline">Salary breakup</Link>
               <Link href="/about" className="text-accent underline">About</Link>
               <Link href="/contact" className="text-accent underline">Contact</Link>
               <Link href="/privacy" className="text-accent underline">Privacy</Link>
