@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { tools } from "@/lib/tools";
+import { MILESTONES_LPA, slugFor } from "@/lib/salaryBreakup";
 import { getAllSlugsByCategory } from "@/lib/sanity/queries";
 import { complianceSitemapEntries } from "@/lib/compliance/sitemap";
 
@@ -21,6 +22,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "monthly",
     priority: 0.9,
   }));
+
+  const salaryPages: MetadataRoute.Sitemap = [
+    `${BASE_URL}/salary-breakup`,
+    ...MILESTONES_LPA.map((lpa) => `${BASE_URL}/salary-breakup/${slugFor(lpa)}`),
+  ].map((url) => ({ url, changeFrequency: "monthly", priority: 0.8 }));
 
   let blogPages: MetadataRoute.Sitemap = [];
   let newsPages: MetadataRoute.Sitemap = [];
@@ -54,5 +60,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Sanity unreachable: skip compliance pages this time.
   }
 
-  return [...staticPages, ...toolPages, ...blogPages, ...newsPages, ...compliancePages];
+  return [...staticPages, ...toolPages, ...salaryPages, ...blogPages, ...newsPages, ...compliancePages];
 }

@@ -1,0 +1,7 @@
+import { toolMetadata } from "@/lib/toolMetadata";
+
+export const metadata = toolMetadata("ltcg-calculator");
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return children;
+}
