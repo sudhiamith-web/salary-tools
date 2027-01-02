@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { computeESOPExercise, computeESOPSale } from "@/lib/calculators/esop";
 import { computeNewRegimeTax, formatINR } from "@/lib/calculators/salary";
+import { extraTaxOnGain } from "@/lib/calculators/equitySaleTax";
 import Badge from "@/components/Badge";
 import { FormulaBox } from "@/components/ToolArticle";
 import ArticleWithTOC from "@/components/ArticleWithTOC";
@@ -11,6 +12,12 @@ import RelatedTools from "@/components/RelatedTools";
 import Breadcrumb from "@/components/Breadcrumb";
 import SliderField from "@/components/SliderField";
 import InsightBanner from "@/components/InsightBanner";
+
+// How the gain is taxed: listed or unlisted, long or short term.
+function gainFor(isListed: boolean, isLongTerm: boolean, amount: number) {
+  if (isListed) return isLongTerm ? { equityLtcg: amount } : { equityStcg: amount };
+  return isLongTerm ? { otherLtcg: amount } : { slab: amount };
+}
 
 export default function ESOPTaxCalculatorPage() {
   const [shares, setShares] = useState(1000);
@@ -45,15 +52,10 @@ export default function ESOPTaxCalculatorPage() {
     [shares, fmvAtExercise, salePrice, isListed, holdingMonths]
   );
 
-  const saleTax = useMemo(() => {
-    if (sale.taxRate !== null && sale.taxBeforeCess !== null) {
-      return sale.taxBeforeCess * 1.04;
-    }
-    // Unlisted short-term: taxed at slab rate, added to other income
-    const withGain = computeNewRegimeTax(otherAnnualIncome + sale.taxableGain);
-    const without = computeNewRegimeTax(otherAnnualIncome);
-    return Math.max(0, withGain.totalTax - without.totalTax);
-  }, [sale, otherAnnualIncome]);
+  const saleTax = useMemo(
+    () => extraTaxOnGain(otherAnnualIncome, gainFor(isListed, sale.isLongTerm, sale.totalGain)),
+    [sale, isListed, otherAnnualIncome]
+  );
 
   const insight = useMemo(() => {
     if (sale.isLongTerm) return null;
@@ -65,15 +67,10 @@ export default function ESOPTaxCalculatorPage() {
       isListed,
       holdingMonthsFromExercise: threshold,
     });
-    let longTermTax: number;
-    if (longTermSale.taxRate !== null && longTermSale.taxBeforeCess !== null) {
-      longTermTax = longTermSale.taxBeforeCess * 1.04;
-    } else {
-      longTermTax = saleTax;
-    }
+    const longTermTax = extraTaxOnGain(otherAnnualIncome, gainFor(isListed, true, longTermSale.totalGain));
     const delta = saleTax - longTermTax;
     return delta > 0 ? { monthsToWait: threshold - holdingMonths, delta } : null;
-  }, [sale.isLongTerm, isListed, shares, fmvAtExercise, salePrice, holdingMonths, saleTax]);
+  }, [sale.isLongTerm, isListed, shares, fmvAtExercise, salePrice, holdingMonths, saleTax, otherAnnualIncome]);
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-14">

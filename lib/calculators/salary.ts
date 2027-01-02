@@ -1,3 +1,5 @@
+import { slabSurcharge } from "@/lib/calculators/surcharge";
+
 // Core salary & tax calculation logic, shared across calculators.
 // New-regime slabs verified for FY 2026-27 (AY 2027-28) — unchanged from
 // FY 2025-26 per Union Budget 2026 (no slab changes announced).
@@ -31,15 +33,20 @@ export function computeSlabTax(taxableIncome: number): number {
   return tax;
 }
 
-export function computeNewRegimeTax(grossAnnualIncome: number): {
+/** The standard deduction is for salary; pass 0 for business or professional income. */
+export function computeNewRegimeTax(
+  grossAnnualIncome: number,
+  standardDeduction: number = STANDARD_DEDUCTION_SALARIED
+): {
   taxableIncome: number;
   slabTax: number;
   rebate: number;
   taxAfterRebate: number;
+  surcharge: number;
   cess: number;
   totalTax: number;
 } {
-  const taxableIncome = Math.max(0, grossAnnualIncome - STANDARD_DEDUCTION_SALARIED);
+  const taxableIncome = Math.max(0, grossAnnualIncome - standardDeduction);
   const slabTax = computeSlabTax(taxableIncome);
   // Above the rebate limit, marginal relief applies: tax before cess can't
   // exceed the income above the limit. It is reported as part of `rebate`.
@@ -48,9 +55,11 @@ export function computeNewRegimeTax(grossAnnualIncome: number): {
       ? Math.min(slabTax, SECTION_87A_REBATE_CAP)
       : Math.max(0, slabTax - (taxableIncome - SECTION_87A_INCOME_LIMIT));
   const taxAfterRebate = Math.max(0, slabTax - rebate);
-  const cess = taxAfterRebate * CESS_RATE;
-  const totalTax = taxAfterRebate + cess;
-  return { taxableIncome, slabTax, rebate, taxAfterRebate, cess, totalTax };
+  // No rebate applies at surcharge levels, so plain slab tax is the base.
+  const surcharge = slabSurcharge(taxableIncome, "new", computeSlabTax);
+  const cess = (taxAfterRebate + surcharge) * CESS_RATE;
+  const totalTax = taxAfterRebate + surcharge + cess;
+  return { taxableIncome, slabTax, rebate, taxAfterRebate, surcharge, cess, totalTax };
 }
 
 export interface InHandSalaryInput {

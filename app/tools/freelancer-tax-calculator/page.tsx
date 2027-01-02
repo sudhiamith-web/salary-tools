@@ -22,13 +22,13 @@ export default function FreelancerTaxCalculatorPage() {
     [grossReceipts, cashPercent]
   );
 
-  const tax = useMemo(() => computeNewRegimeTax(result.presumptiveIncome), [result.presumptiveIncome]);
+  const tax = useMemo(() => computeNewRegimeTax(result.presumptiveIncome, 0), [result.presumptiveIncome]);
 
   const projectionData: ProjectionPoint[] = useMemo(() => {
     const levels = [1000000, 2000000, 3000000, 4000000, 5000000, 7500000];
     return levels.map((r) => {
       const res = computeSection44ADA({ grossReceipts: r, cashReceiptsPercent: cashPercent });
-      return { label: `₹${r / 100000}L`, value: computeNewRegimeTax(res.presumptiveIncome).totalTax };
+      return { label: `₹${r / 100000}L`, value: computeNewRegimeTax(res.presumptiveIncome, 0).totalTax };
     });
   }, [cashPercent]);
 
@@ -95,6 +95,13 @@ export default function FreelancerTaxCalculatorPage() {
               <span className="fill" />
               <span className="value text-ledger">−{formatINR(tax.rebate)}</span>
             </div>
+            {tax.surcharge > 0 && (
+              <div className="ledger-row">
+                <span className="label">Surcharge</span>
+                <span className="fill" />
+                <span className="value">{formatINR(tax.surcharge)}</span>
+              </div>
+            )}
             <div className="border-t border-slate-200 mt-3 pt-3">
               <div className="ledger-row">
                 <span className="label font-semibold text-ink">Total tax (new regime, incl. cess)</span>

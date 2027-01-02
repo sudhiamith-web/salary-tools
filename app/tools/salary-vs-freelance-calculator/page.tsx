@@ -29,7 +29,7 @@ export default function SalaryVsFreelanceCalculatorPage() {
 
   const freelanceSide = useMemo(() => {
     const presumptive = computeSection44ADA({ grossReceipts: annualAmount, cashReceiptsPercent: cashPercent });
-    const tax = computeNewRegimeTax(presumptive.presumptiveIncome);
+    const tax = computeNewRegimeTax(presumptive.presumptiveIncome, 0);
     return { presumptive, tax, netIncome: annualAmount - tax.totalTax };
   }, [annualAmount, cashPercent]);
 

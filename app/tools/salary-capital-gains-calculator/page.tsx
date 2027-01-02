@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { computeNewRegimeTax, formatINR } from "@/lib/calculators/salary";
-import { computeLTCG, computeSTCG } from "@/lib/calculators/capitalGains";
+import { formatINR, STANDARD_DEDUCTION_SALARIED } from "@/lib/calculators/salary";
+import { computeTax } from "@/lib/calculators/incomeTax";
 import Badge from "@/components/Badge";
 import { LTCG_EXEMPTION } from "@/lib/calculators/capitalGains";
 import { FormulaBox } from "@/components/ToolArticle";
@@ -18,17 +18,25 @@ export default function SalaryCapitalGainsCalculatorPage() {
   const [ltcgGain, setLtcgGain] = useState(200000);
   const [stcgGain, setStcgGain] = useState(50000);
 
-  const salaryTax = useMemo(() => computeNewRegimeTax(salaryIncome), [salaryIncome]);
-  const ltcg = useMemo(
-    () => computeLTCG({ saleValue: ltcgGain, purchaseValue: 0, expenses: 0 }),
-    [ltcgGain]
-  );
-  const stcg = useMemo(
-    () => computeSTCG({ saleValue: stcgGain, purchaseValue: 0, expenses: 0 }),
-    [stcgGain]
+  // One computation for the whole year: surcharge depends on total income,
+  // and is capped at 15% on the capital gains part.
+  const tax = useMemo(
+    () =>
+      computeTax(
+        {
+          slab: Math.max(0, salaryIncome - STANDARD_DEDUCTION_SALARIED),
+          dividend: 0,
+          equityStcg: stcgGain,
+          equityLtcg: ltcgGain,
+          otherLtcg: 0,
+          indexedLtcg: 0,
+        },
+        "new"
+      ),
+    [salaryIncome, ltcgGain, stcgGain]
   );
 
-  const totalTax = salaryTax.totalTax + ltcg.totalTax + stcg.totalTax;
+  const totalTax = tax.total;
   const totalIncome = salaryIncome + ltcgGain + stcgGain;
 
   const insight = useMemo(() => {
@@ -70,7 +78,7 @@ export default function SalaryCapitalGainsCalculatorPage() {
             </p>
             <h3 className="font-display text-3xl text-ink">{formatINR(totalTax)}</h3>
             <p className="text-xs text-charcoal/60 mt-1">
-              {((totalTax / totalIncome) * 100).toFixed(1)}% effective rate on {formatINR(totalIncome)} total income
+              {((totalTax / Math.max(1, totalIncome)) * 100).toFixed(1)}% effective rate on {formatINR(totalIncome)} total income
             </p>
           </div>
 
@@ -81,25 +89,25 @@ export default function SalaryCapitalGainsCalculatorPage() {
             <div className="ledger-row">
               <span className="label">Tax on salary</span>
               <span className="fill" />
-              <span className="value">{formatINR(salaryTax.totalTax)}</span>
+              <span className="value">{formatINR(tax.slabTax)}</span>
             </div>
 
             <div className="mt-3 mb-1">
-              <Badge>LTCG (12.5% flat)</Badge>
+              <Badge>Equity gains (LTCG 12.5%, STCG 20%)</Badge>
             </div>
             <div className="ledger-row">
-              <span className="label">Tax on LTCG</span>
+              <span className="label">Tax on capital gains</span>
               <span className="fill" />
-              <span className="value">{formatINR(ltcg.totalTax)}</span>
+              <span className="value">{formatINR(tax.gainsTax)}</span>
             </div>
 
             <div className="mt-3 mb-1">
-              <Badge>STCG (20% flat)</Badge>
+              <Badge>Added to both</Badge>
             </div>
             <div className="ledger-row">
-              <span className="label">Tax on STCG</span>
+              <span className="label">Surcharge and 4% cess</span>
               <span className="fill" />
-              <span className="value">{formatINR(stcg.totalTax)}</span>
+              <span className="value">{formatINR(tax.surcharge + tax.cess)}</span>
             </div>
 
             <div className="border-t border-slate-200 mt-3 pt-3">
@@ -137,13 +145,13 @@ export default function SalaryCapitalGainsCalculatorPage() {
                     entirely separate from your slab-based salary tax:
                   </p>
                   <FormulaBox>
-                    Total tax = Tax(salary alone, at slabs) + LTCG × 12.5% + STCG × 20%
+                    Total tax = (slab tax on salary + 12.5% on LTCG above ₹1.25 lakh + 20% on STCG + surcharge) × 1.04
                   </FormulaBox>
                   <p>
-                    This means a large capital gain doesn&apos;t
-                    retroactively increase the tax rate on your salary —
-                    the two income streams are computed independently and
-                    simply added together at the end.
+                    A large capital gain does not move your salary into a
+                    higher slab. It does count towards total income, which
+                    decides the Section 87A rebate and whether a surcharge
+                    applies to your tax, including the tax on salary.
                   </p>
                 </>
               ),

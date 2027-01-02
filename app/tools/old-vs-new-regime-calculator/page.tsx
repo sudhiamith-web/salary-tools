@@ -149,6 +149,13 @@ export default function OldVsNewRegimePage() {
                 <span className="fill" />
                 <span className="value">{formatINR(oldRegime.taxableIncome)}</span>
               </div>
+              {oldRegime.surcharge > 0 && (
+                <div className="ledger-row">
+                  <span className="label">Surcharge</span>
+                  <span className="fill" />
+                  <span className="value">{formatINR(oldRegime.surcharge)}</span>
+                </div>
+              )}
               <div className="ledger-row">
                 <span className="label font-medium text-ink">Total tax</span>
                 <span className="fill" />
@@ -165,6 +172,13 @@ export default function OldVsNewRegimePage() {
                 <span className="fill" />
                 <span className="value">{formatINR(newRegime.taxableIncome)}</span>
               </div>
+              {newRegime.surcharge > 0 && (
+                <div className="ledger-row">
+                  <span className="label">Surcharge</span>
+                  <span className="fill" />
+                  <span className="value">{formatINR(newRegime.surcharge)}</span>
+                </div>
+              )}
               <div className="ledger-row">
                 <span className="label font-medium text-ink">Total tax</span>
                 <span className="fill" />

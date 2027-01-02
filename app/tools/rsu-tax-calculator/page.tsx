@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { computeRSUVest, computeRSUSale } from "@/lib/calculators/rsu";
 import { computeNewRegimeTax, formatINR } from "@/lib/calculators/salary";
+import { extraTaxOnGain } from "@/lib/calculators/equitySaleTax";
 import Badge from "@/components/Badge";
 import { FormulaBox } from "@/components/ToolArticle";
 import ArticleWithTOC from "@/components/ArticleWithTOC";
@@ -45,14 +46,11 @@ export default function RSUTaxCalculatorPage() {
     [shares, vest.fmvPerShareINR, salePriceUSD, saleRate, holdingMonths]
   );
 
-  const saleTax = useMemo(() => {
-    if (sale.taxRate !== null && sale.taxBeforeCess !== null) {
-      return sale.taxBeforeCess * 1.04;
-    }
-    const withGain = computeNewRegimeTax(otherAnnualIncome + sale.gain);
-    const without = computeNewRegimeTax(otherAnnualIncome);
-    return Math.max(0, withGain.totalTax - without.totalTax);
-  }, [sale, otherAnnualIncome]);
+  // Foreign shares follow unlisted rules: 12.5% long term, slab rate short term.
+  const saleTax = useMemo(
+    () => extraTaxOnGain(otherAnnualIncome, sale.isLongTerm ? { otherLtcg: sale.gain } : { slab: sale.gain }),
+    [sale, otherAnnualIncome]
+  );
 
   const insight = useMemo(() => {
     if (sale.isLongTerm) return null;
@@ -63,10 +61,10 @@ export default function RSUTaxCalculatorPage() {
       usdInrRateAtSale: saleRate,
       holdingMonthsFromVesting: 25,
     });
-    const longTermTax = longTermSale.taxBeforeCess !== null ? longTermSale.taxBeforeCess * 1.04 : saleTax;
+    const longTermTax = extraTaxOnGain(otherAnnualIncome, { otherLtcg: longTermSale.gain });
     const delta = saleTax - longTermTax;
     return delta > 0 ? { monthsToWait: 25 - holdingMonths, delta } : null;
-  }, [sale.isLongTerm, shares, vest.fmvPerShareINR, salePriceUSD, saleRate, holdingMonths, saleTax]);
+  }, [sale.isLongTerm, shares, vest.fmvPerShareINR, salePriceUSD, saleRate, holdingMonths, saleTax, otherAnnualIncome]);
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-14">
