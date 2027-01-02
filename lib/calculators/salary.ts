@@ -33,7 +33,11 @@ export function computeSlabTax(taxableIncome: number): number {
   return tax;
 }
 
-export function computeNewRegimeTax(grossAnnualIncome: number): {
+/** The standard deduction is for salary; pass 0 for business or professional income. */
+export function computeNewRegimeTax(
+  grossAnnualIncome: number,
+  standardDeduction: number = STANDARD_DEDUCTION_SALARIED
+): {
   taxableIncome: number;
   slabTax: number;
   rebate: number;
@@ -42,7 +46,7 @@ export function computeNewRegimeTax(grossAnnualIncome: number): {
   cess: number;
   totalTax: number;
 } {
-  const taxableIncome = Math.max(0, grossAnnualIncome - STANDARD_DEDUCTION_SALARIED);
+  const taxableIncome = Math.max(0, grossAnnualIncome - standardDeduction);
   const slabTax = computeSlabTax(taxableIncome);
   // Above the rebate limit, marginal relief applies: tax before cess can't
   // exceed the income above the limit. It is reported as part of `rebate`.
