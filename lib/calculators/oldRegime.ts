@@ -1,3 +1,5 @@
+import { slabSurcharge } from "@/lib/calculators/surcharge";
+
 // Old tax regime logic — verified Aug 2026, stable across recent Budgets
 // (last changed in Budget 2023, unchanged since; Budget 2026 made no
 // change to old regime). These slabs apply to individuals below 60;
@@ -37,6 +39,7 @@ export interface OldRegimeResult {
   slabTax: number;
   rebate: number;
   taxAfterRebate: number;
+  surcharge: number;
   cess: number;
   totalTax: number;
 }
@@ -68,7 +71,8 @@ export function computeOldRegimeTax(input: OldRegimeInput): OldRegimeResult {
       ? Math.min(tax, OLD_REGIME_87A_REBATE_CAP)
       : 0;
   const taxAfterRebate = Math.max(0, tax - rebate);
-  const cess = taxAfterRebate * OLD_REGIME_CESS_RATE;
+  const surcharge = slabSurcharge(taxableIncome, "old", slabTax);
+  const cess = (taxAfterRebate + surcharge) * OLD_REGIME_CESS_RATE;
 
   return {
     grossAnnualIncome: input.grossAnnualIncome,
@@ -77,7 +81,8 @@ export function computeOldRegimeTax(input: OldRegimeInput): OldRegimeResult {
     slabTax: tax,
     rebate,
     taxAfterRebate,
+    surcharge,
     cess,
-    totalTax: taxAfterRebate + cess,
+    totalTax: taxAfterRebate + surcharge + cess,
   };
 }

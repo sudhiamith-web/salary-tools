@@ -95,6 +95,13 @@ export default function FreelancerTaxCalculatorPage() {
               <span className="fill" />
               <span className="value text-ledger">−{formatINR(tax.rebate)}</span>
             </div>
+            {tax.surcharge > 0 && (
+              <div className="ledger-row">
+                <span className="label">Surcharge</span>
+                <span className="fill" />
+                <span className="value">{formatINR(tax.surcharge)}</span>
+              </div>
+            )}
             <div className="border-t border-slate-200 mt-3 pt-3">
               <div className="ledger-row">
                 <span className="label font-semibold text-ink">Total tax (new regime, incl. cess)</span>

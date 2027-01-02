@@ -97,6 +97,13 @@ export default function TDSCalculatorPage() {
                 <span className="fill" />
                 <span className="value text-ledger">−{formatINR(tax.rebate)}</span>
               </div>
+              {tax.surcharge > 0 && (
+                <div className="ledger-row">
+                  <span className="label">Surcharge</span>
+                  <span className="fill" />
+                  <span className="value">{formatINR(tax.surcharge)}</span>
+                </div>
+              )}
               <div className="ledger-row">
                 <span className="label">Cess (4%)</span>
                 <span className="fill" />
